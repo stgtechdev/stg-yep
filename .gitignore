@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+# Có token và mật khẩu
+.env*
+!.env.example
+# Có thông tin nhân viên
+/data/*
+!/data/README.md

@@ -1,0 +1,8 @@
+services:
+  checkin-yep2026:
+    build: .
+    # Chỉ chạy 1 bản: dữ liệu tạm và khóa chống check-in trùng nằm trong bộ nhớ của app
+    env_file: .env.local
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #07204a;
+  --color-navy-deep: #051737;
+  --color-navy-soft: #12305f;
+  --color-brand: #c2383b;
+  --color-brand-dark: #a02c30;
+  --color-cream: #fff3d6;
+  --color-gold: #f3cf6b;
+  --color-canvas: #f4efe6;
+  --font-sans: var(--font-bvp), system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled), a { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+}
+
+@layer components {
+  .field {
+    @apply h-12 w-full rounded-xl border border-navy/15 bg-white px-4 text-base text-navy outline-none placeholder:text-slate-500 focus:border-navy focus:ring-2 focus:ring-navy/20;
+  }
+  .btn-red { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 font-semibold shadow-sm transition-colors disabled:opacity-60 bg-brand text-white hover:bg-brand-dark; }
+  .btn-line { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 font-semibold transition-colors disabled:opacity-60 border border-navy/15 bg-white text-navy hover:bg-cream; }
+  .panel { @apply rounded-2xl border border-navy/10 bg-white shadow-[0_12px_40px_-24px_rgb(7_32_74_/_0.45)]; }
+}
+
+/* Mép răng cưa của tấm vé */
+.ticket-edge {
+  height: 14px;
+  background: radial-gradient(circle at 14px 0, transparent 9px, var(--color-brand) 9.5px) 0 0 / 28px 14px repeat-x;
+}
+
+.scan-frame::before,
+.scan-frame::after,
+.scan-frame > span::before,
+.scan-frame > span::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--color-gold);
+  border-style: solid;
+}
+.scan-frame::before { top: 0; left: 0; border-width: 3px 0 0 3px; border-radius: 10px 0 0 0; }
+.scan-frame::after { top: 0; right: 0; border-width: 3px 3px 0 0; border-radius: 0 10px 0 0; }
+.scan-frame > span::before { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-radius: 0 0 0 10px; }
+.scan-frame > span::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 10px 0; }
