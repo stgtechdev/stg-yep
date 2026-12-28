@@ -46,20 +46,20 @@ export default function AddGuestPage() {
   }
 
   return (
-    <div className="mx-auto max-w-xl space-y-4">
+    <div className="mx-auto max-w-md space-y-3">
       {added && (
-        <div role="status" className="rounded-2xl bg-emerald-700 p-5 text-white shadow-lg shadow-emerald-900/20">
-          <p className="text-xl font-bold">Đã thêm {added.name}</p>
-          <p className="mt-1">{added.checkedIn ? `Đã check-in lúc ${added.checkinTime}.` : "Khách chưa check-in."}</p>
-          <a className="mt-3 inline-block font-medium underline underline-offset-4" href={`/api/thiep/anh?ma=${added.token}`} target="_blank" rel="noreferrer">Xem thiệp mời</a>
+        <div role="status" className="rounded-xl bg-emerald-700 p-3 text-sm text-white shadow-lg shadow-emerald-900/20">
+          <p className="text-base font-bold">Đã thêm {added.name}</p>
+          <p className="mt-0.5">{added.checkedIn ? `Đã check-in lúc ${added.checkinTime}.` : "Khách chưa check-in."}</p>
+          <a className="mt-2 inline-block font-medium underline underline-offset-4" href={`/api/thiep/anh?ma=${added.token}`} target="_blank" rel="noreferrer">Xem thiệp mời</a>
         </div>
       )}
-      <form onSubmit={(e) => { e.preventDefault(); save(); }} className="panel p-6 sm:p-7">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand uppercase">Phát sinh</p>
-        <h1 className="mb-5 text-xl font-bold">Thêm khách phát sinh</h1>
+      <form onSubmit={(e) => { e.preventDefault(); save(); }} className="panel p-4">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">Phát sinh</p>
+        <h1 className="mb-3 text-base font-bold">Thêm khách phát sinh</h1>
         {FIELDS.map(([key, label, required]) => (
-          <div key={key} className="mb-4">
-            <label htmlFor={key} className="mb-1.5 block font-medium">
+          <div key={key} className="mb-3">
+            <label htmlFor={key} className="mb-1 block text-sm font-medium">
               {label} <span className="font-normal text-slate-600">{required ? "(bắt buộc)" : "(không bắt buộc)"}</span>
             </label>
             <input
@@ -70,24 +70,24 @@ export default function AddGuestPage() {
           </div>
         ))}
         {(["company", "department"] as const).map((k) => <datalist key={k} id={`${k}-list`}>{options[k].map((v) => <option key={v} value={v} />)}</datalist>)}
-        <label className="mb-5 flex min-h-11 items-center gap-3 rounded-xl bg-canvas px-3 font-medium">
-          <input type="checkbox" className="size-5 accent-brand" checked={checkin} onChange={(e) => setCheckin(e.target.checked)} />
+        <label className="mb-3 flex min-h-9 items-center gap-2 rounded-lg bg-canvas px-2.5 text-sm font-medium">
+          <input type="checkbox" className="size-4 accent-brand" checked={checkin} onChange={(e) => setCheckin(e.target.checked)} />
           Check-in luôn cho khách này
         </label>
-        {error && <p role="alert" className="mb-4 rounded-xl bg-brand/10 px-3 py-2 font-medium text-brand-dark">{error}</p>}
+        {error && <p role="alert" className="mb-3 rounded-lg bg-brand/10 px-3 py-2 text-sm font-medium text-brand-dark">{error}</p>}
         {duplicate ? (
-          <div role="alert" className="rounded-xl bg-cream p-4">
+          <div role="alert" className="rounded-lg bg-cream p-3 text-sm">
             <p>
               Danh sách đã có <strong>{duplicate.name}</strong> ({[duplicate.code, duplicate.company, duplicate.department].filter(Boolean).join(", ")}),{" "}
               {duplicate.checkedIn ? "đã check-in" : "chưa check-in"}. Nếu là cùng một người, hãy check-in ở mục Check-in.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <button type="button" className="btn-red" disabled={busy} onClick={() => save(true)}>Người khác, vẫn thêm</button>
               <button type="button" className="btn-line" onClick={() => setDuplicate(null)}>Không thêm</button>
             </div>
           </div>
         ) : (
-          <button className="btn-red h-12 w-full" disabled={busy}>{busy ? "Đang lưu..." : "Thêm khách"}</button>
+          <button className="btn-red w-full" disabled={busy}>{busy ? "Đang lưu..." : "Thêm khách"}</button>
         )}
       </form>
     </div>

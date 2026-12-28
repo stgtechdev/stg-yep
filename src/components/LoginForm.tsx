@@ -24,7 +24,7 @@ export function LoginForm() {
     <form onSubmit={submit} className="panel mx-auto w-full max-w-md p-7 text-navy sm:p-8 lg:mx-0 lg:justify-self-end">
       <div className="mb-5 h-1.5 w-14 rounded-full bg-brand" />
       <h1 className="text-2xl font-bold tracking-tight">Đăng nhập</h1>
-      <p className="mt-1 mb-6 text-slate-600">Dùng tài khoản ban tổ chức để check-in khách mời.</p>
+      <p className="mt-1 mb-6 text-slate-600">Đăng nhập để check-in khách mời.</p>
       <label htmlFor="username" className="mb-1.5 block font-medium">Tên đăng nhập</label>
       <input id="username" name="username" className="field mb-4 bg-canvas" autoComplete="username" autoCapitalize="none" required />
       <label htmlFor="password" className="mb-1.5 block font-medium">Mật khẩu</label>

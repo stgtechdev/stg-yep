@@ -13,8 +13,8 @@ const bvp = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Sotrans Cinema - Year-End Party 2026",
-  description: "Tải thiệp mời Year-End Party 2026 của Sotrans Group",
+  title: "STG - Year End Party",
+  description: "Year End Party của Sotrans Group",
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { themeColor: "#07204a" };

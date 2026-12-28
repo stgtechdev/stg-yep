@@ -24,6 +24,10 @@
   .btn-red { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 font-semibold shadow-sm transition-colors disabled:opacity-60 bg-brand text-white hover:bg-brand-dark; }
   .btn-line { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 font-semibold transition-colors disabled:opacity-60 border border-navy/15 bg-white text-navy hover:bg-cream; }
   .panel { @apply rounded-2xl border border-navy/10 bg-white shadow-[0_12px_40px_-24px_rgb(7_32_74_/_0.45)]; }
+  .btc-ui .field { @apply h-10 rounded-lg px-3 text-sm; }
+  .btc-ui .btn-red,
+  .btc-ui .btn-line { @apply min-h-9 rounded-lg px-3 text-sm; }
+  .btc-ui .panel { @apply rounded-xl; }
 }
 
 /* Mép răng cưa của tấm vé */

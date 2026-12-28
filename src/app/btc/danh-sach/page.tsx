@@ -70,7 +70,7 @@ export default function ListPage() {
         <button className="btn-line min-h-9 px-3 text-sm sm:ml-auto" onClick={exportExcel} disabled={!rows.length}>Xuất Excel</button>
       </div>
       <input
-        type="search" aria-label="Tìm trong danh sách" className="field my-3 h-10 bg-canvas text-sm" placeholder="Tên, mã nhân viên, STT hoặc công ty"
+        type="search" aria-label="Tìm trong danh sách" className="field my-2 bg-canvas" placeholder="Tên, mã nhân viên, STT hoặc công ty"
         value={query} onChange={(e) => setQuery(e.target.value)}
       />
       {error && <p role="alert" className="mb-3 rounded-xl bg-brand/10 px-3 py-2 text-sm font-medium text-brand-dark">{error}</p>}

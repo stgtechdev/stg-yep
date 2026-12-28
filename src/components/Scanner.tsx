@@ -101,15 +101,15 @@ export function Scanner({ onScan }: { onScan: (text: string) => Promise<void> })
   }
 
   return (
-    <section className="panel p-4 sm:p-5">
-      <div className="mb-3 flex min-h-11 flex-wrap items-center gap-3">
+    <section className="panel p-3">
+      <div className="mb-2 flex min-h-8 flex-wrap items-center gap-2">
         <div className="mr-auto">
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand uppercase">Camera</p>
-          <h2 className="font-bold">Quét mã QR</h2>
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">Camera</p>
+          <h2 className="text-sm font-bold">Quét mã QR</h2>
         </div>
         {cameras.length > 1 && state === "on" && (
           <select
-            aria-label="Chọn camera" className="h-11 max-w-44 rounded-lg border border-slate-300 px-2" value={cameraId}
+            aria-label="Chọn camera" className="h-9 max-w-40 rounded-lg border border-slate-300 px-2 text-sm" value={cameraId}
             onChange={(e) => { setCameraId(e.target.value); start(e.target.value); }}
           >
             <option value="">Camera mặc định</option>
@@ -118,7 +118,7 @@ export function Scanner({ onScan }: { onScan: (text: string) => Promise<void> })
         )}
         {state === "on" && <button className="btn-line" onClick={stop}>Tắt camera</button>}
       </div>
-      <div className="relative mx-auto aspect-square w-full max-w-[min(100%,56dvh)] overflow-hidden rounded-2xl bg-navy-deep ring-1 ring-navy/20">
+      <div className="relative mx-auto aspect-square w-full max-w-[min(100%,42dvh)] overflow-hidden rounded-xl bg-navy-deep ring-1 ring-navy/20">
         <video ref={video} playsInline muted className="h-full w-full object-cover" />
         {state === "on" && (
           <div className="scan-frame pointer-events-none absolute inset-[12%]">
@@ -126,9 +126,9 @@ export function Scanner({ onScan }: { onScan: (text: string) => Promise<void> })
           </div>
         )}
         {state !== "on" && (
-          <div className="absolute inset-0 grid place-items-center p-6 text-center text-white">
+          <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-white">
             <div>
-              {error && <p role="alert" className="mb-4">{error}</p>}
+              {error && <p role="alert" className="mb-3">{error}</p>}
               <button className="btn-red" disabled={state === "starting"} onClick={() => start()}>
                 {state === "starting" ? "Đang mở camera..." : "Bật camera"}
               </button>
@@ -136,7 +136,6 @@ export function Scanner({ onScan }: { onScan: (text: string) => Promise<void> })
           </div>
         )}
       </div>
-      <p className="mt-3 text-sm text-slate-600">Dùng súng quét: bấm vào ô tìm khách rồi quét, không cần bật camera.</p>
     </section>
   );
 }
