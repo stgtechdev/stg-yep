@@ -11,7 +11,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "setup": "node scripts/setup.mjs",
-    "import": "node scripts/import.mjs"
+    "import": "node scripts/import.mjs",
+    "xuat": "node scripts/xuat-thiep.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",

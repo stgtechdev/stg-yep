@@ -13,13 +13,30 @@ export function InviteForm() {
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
+  function download(f: Found) {
+    const a = document.createElement("a");
+    a.href = `/api/thiep/anh?ma=${f.token}&tai`;
+    a.click();
+  }
+
   function choose(f: Found) {
     setLoaded(false);
     setChosen(f);
     // Bắt đầu tải ngay; ảnh vẫn hiện bên dưới cho trình duyệt không hỗ trợ tải (ví dụ mở trong Zalo)
-    const a = document.createElement("a");
-    a.href = `/api/thiep/anh?ma=${f.token}&tai`;
-    a.click();
+    download(f);
+  }
+
+  /** Hỏi máy chủ lý do bị từ chối, lượt hỏi này không tính vào số lần tải */
+  async function check(f: Found, fallback = ""): Promise<boolean> {
+    try {
+      await send(`/api/thiep/anh?ma=${f.token}&kiemtra`);
+      if (!fallback) return true;
+      setError(fallback);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+    setChosen(null);
+    return false;
   }
 
   async function submit(e: React.FormEvent) {
@@ -80,9 +97,13 @@ export function InviteForm() {
               alt={`Thiệp mời của ${chosen.name}`}
               className={loaded ? "w-full rounded-lg" : "h-px w-full opacity-0"}
               onLoad={() => setLoaded(true)}
-              onError={() => { setError("Chưa tạo được ảnh thiệp. Vui lòng thử lại."); setChosen(null); }}
+              onError={() => check(chosen, "Chưa tạo được ảnh thiệp. Vui lòng thử lại.")}
             />
-            <a href={`/api/thiep/anh?ma=${chosen.token}&tai`} className="btn-line mt-4 w-full">Tải lại thiệp</a>
+            <a
+              href={`/api/thiep/anh?ma=${chosen.token}&tai`}
+              onClick={async (e) => { e.preventDefault(); if (await check(chosen)) download(chosen); }}
+              className="btn-line mt-4 w-full"
+            >Tải lại thiệp</a>
             <p className="mt-3 text-sm">Đưa mã QR trên thiệp cho ban tổ chức khi đến check-in. Mỗi mã dùng cho một người.</p>
           </div>
         )}

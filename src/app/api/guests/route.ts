@@ -3,7 +3,7 @@ import { addWalkIn, getGuests } from "@/lib/guests";
 import { readJson, route, UserError } from "@/lib/http";
 import { clean } from "@/lib/text";
 
-export const GET = route(async () => NextResponse.json(await getGuests()), { btc: true });
+export const GET = route(async () => NextResponse.json(await getGuests(), { headers: { "Cache-Control": "no-store" } }), { btc: true });
 
 export const POST = route(
   async (req) => {

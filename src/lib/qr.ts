@@ -1,16 +1,14 @@
 import "server-only";
-import { hmac, safeEqual, secret } from "./secret";
+import { safeEqual, secret } from "./secret";
 import { QR_PATTERN } from "./text";
+import { buildToken } from "./token-core.mjs";
 
 /**
  * Mã QR = 2026 + Id (6 số) + chữ ký (10 số). Không đoán được mã của người khác nếu không có QR_SECRET.
  * Ký kèm thời điểm tạo dòng, vì sau khi xóa và nhập lại danh sách, NocoDB có thể cấp lại Id cũ cho người khác.
  */
 export function makeToken(id: number, createdAt: string): string {
-  const seconds = Math.floor(Date.parse(createdAt) / 1000);
-  if (!Number.isFinite(seconds)) throw new Error(`Khách Id ${id} không có CreatedAt hợp lệ`);
-  const sig = hmac(secret("QR_SECRET"), `${id}|${seconds}`).readBigUInt64BE() % 10_000_000_000n;
-  return `2026${String(id).padStart(6, "0")}${String(sig).padStart(10, "0")}`;
+  return buildToken(secret("QR_SECRET"), id, createdAt);
 }
 
 export function tokenId(token: string): number | null {
